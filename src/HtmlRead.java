@@ -26,9 +26,9 @@ public class HtmlRead {
     public HtmlRead() {
         run = true;
 
-        while (run == true) {
+        while (run == true) { // keep running until false
         Scanner s = new Scanner(System.in);
-        System.out.println("What word do you choose?:");
+        System.out.println("What word do you choose?:"); // user input
         String input = s.nextLine();
 
 
@@ -105,7 +105,7 @@ public class HtmlRead {
                 run = false;
             } // if statement
 
-            System.out.println("1"+run); // it's true here; need it ot be false
+          //  System.out.println("1"+run); // it's true here; need it ot be false
         } // while
         System.out.println(run);
 
