@@ -7,17 +7,17 @@ public class Layout implements ActionListener {
     private JFrame mainFrame;
     private JLabel statusLabel;
     private JPanel controlPanel;
+    private JPanel top;
+    private JPanel middle;
+    private JPanel bottom;
     private JMenuItem cut, copy, paste, selectAll;
     private JTextArea ta; //typing area
     private JTextArea input;
     private int WIDTH=800;
     private int HEIGHT=700;
     private String text;
-    private String everyoneShutUp = "";
     private boolean isRunning;
-    private JLabel inputLable;
     private JScrollPane sp; // Stack overflow
-
 
 
 
@@ -35,9 +35,24 @@ public class Layout implements ActionListener {
     private void prepareGUI() {
         mainFrame = new JFrame("Java SWING Examples");
         mainFrame.setSize(WIDTH, HEIGHT);
-        mainFrame.setLayout(new BorderLayout(3,1));
+        mainFrame.setLayout(new BorderLayout());
+        top = new JPanel();
+        middle = new JPanel();
+        bottom = new JPanel();
 
-        //menu at top
+        top.setPreferredSize(new Dimension(200, 233));
+        top.setBackground(Color.BLACK);
+        //https://stackoverflow.com/questions/10148421/jpanel-setbackgroundcolor-black-does-nothing
+        //https://coderanch.com/t/731563/java/change-JPanel-background-color-objects
+        mainFrame.add(top, BorderLayout.PAGE_START);
+         middle.setPreferredSize(new Dimension(200, 233));
+        middle.setBackground(Color.BLUE);
+        mainFrame.add(middle, BorderLayout.CENTER);
+        bottom.setPreferredSize(new Dimension(200, 233));
+        bottom.setBackground(Color.RED);
+        mainFrame.add(bottom, BorderLayout.PAGE_END);
+
+
 
 
 
@@ -95,16 +110,16 @@ public class Layout implements ActionListener {
         ResetButton.addActionListener(new ButtonClickListener());
         allCapsButton.addActionListener(new ButtonClickListener());
 
-
-        controlPanel.add(inputLable);
-        controlPanel.add(input);
-
-
-
-
-        controlPanel.add(submitButton);
-        controlPanel.add(ResetButton);
-        controlPanel.add(allCapsButton);
+//
+//        controlPanel.add(inputLable);
+//        controlPanel.add(input);
+//
+//
+//
+//
+//        controlPanel.add(submitButton);
+//        controlPanel.add(ResetButton);
+//        controlPanel.add(allCapsButton);
 
         mainFrame.setVisible(true); // every time a change happens
     }
