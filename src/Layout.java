@@ -1,5 +1,6 @@
 import java.awt.*;
 import java.awt.event.*;
+import java.util.concurrent.Flow;
 import javax.swing.*;
 import javax.swing.border.Border;
 
@@ -7,6 +8,8 @@ public class Layout implements ActionListener {
     private JFrame mainFrame;
     private JLabel statusLabel;
     private JPanel controlPanel;
+    private JLabel inputLable;
+    private JLabel specLable;
     private JPanel top;
     private JPanel middle;
     private JPanel bottom;
@@ -53,33 +56,62 @@ public class Layout implements ActionListener {
         bottom.setPreferredSize(new Dimension(200, 233));
         bottom.setBackground(Color.RED);
         mainFrame.add(bottom, BorderLayout.PAGE_END);
+        System.out.println("Made panels");
 
         // inside panels
 
+        //output
+        bottom.setLayout(new FlowLayout (FlowLayout.CENTER));
+        System.out.println("Set Flow to bottom");
         linkOutput = new JTextArea(); // area that you can type in
-        linkOutput.setBounds(50, 10, WIDTH-100, HEIGHT-50);
-
-
-
+        linkOutput.setBounds(50, 10, WIDTH-200, HEIGHT-233);
+        System.out.println("made size");
+        linkOutput.setEditable(false);
 
         scrollP = new JScrollPane(linkOutput);
-        input = new JTextArea();
-        input.setBounds(50,100,WIDTH-100,HEIGHT-50);
-        linkOutput.setEditable(false);
-        input.append("                  ");
+        System.out.println("set editable");
+        bottom.add(linkOutput);
+        bottom.add(scrollP);
+        System.out.println("added");
+      //  scrollP = new JScrollPane(linkOutput);
 
+        //input
         statusLabel = new JLabel("", JLabel.CENTER);
         statusLabel.setSize(350, 100);
- //       inputLable = new JLabel("Input:");
-//        inputLable.setSize(350,100);
+        inputLable = new JLabel("Input:");
+        inputLable.setSize(350,100);
+        top.add(inputLable);
+
+
+        top.setLayout(new FlowLayout (FlowLayout.CENTER));
+        input = new JTextArea();
+        input.setBounds(50,100,WIDTH-100,HEIGHT-50);
+        input.append("                  ");
+        top.add(input);
+
+        specLable = new JLabel("", JLabel.CENTER);
+        specLable.setSize(350, 100);
+        specLable = new JLabel("Input:");
+        specLable.setSize(350,100);
+        middle.add(specLable);
+
+        middle.setLayout(new FlowLayout((FlowLayout.CENTER)));
+        specify = new JTextArea();
+        specify.setBounds(50,100,WIDTH-100,HEIGHT-50);
+        specify.append("          ");
+        middle.add(specify);
+
+
+
+
 
         mainFrame.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent windowEvent) {
                 System.exit(0);
             }
         });
-        controlPanel = new JPanel(); // panel is an invisiable area put on the mainframe for a specific purposes
-        controlPanel.setLayout(new FlowLayout()); //set the layout of the pannel - Flow small + in middle
+   //     controlPanel = new JPanel(); // panel is an invisiable area put on the mainframe for a specific purposes
+   //     controlPanel.setLayout(new FlowLayout()); //set the layout of the pannel - Flow small + in middle
 
         // BorderLayout - 5 zones (N,S,E,W,Center)
 
@@ -104,15 +136,15 @@ public class Layout implements ActionListener {
 
 
         JButton submitButton = new JButton("Submit");
-        JButton ResetButton = new JButton("Reset");
-        JButton allCapsButton = new JButton("All Caps");
+        JButton SpecButton = new JButton("Specify");
+ //       JButton allCapsButton = new JButton("All Caps");
 
         submitButton.setActionCommand(text);
-        ResetButton.setActionCommand("");
+        SpecButton.setActionCommand(text);
 
         submitButton.addActionListener(new ButtonClickListener());
-        ResetButton.addActionListener(new ButtonClickListener());
-        allCapsButton.addActionListener(new ButtonClickListener());
+        SpecButton.addActionListener(new ButtonClickListener());
+ //       allCapsButton.addActionListener(new ButtonClickListener());
 
 //
 //        controlPanel.add(inputLable);
@@ -121,11 +153,13 @@ public class Layout implements ActionListener {
 //
 //
 //
-//        controlPanel.add(submitButton);
-//        controlPanel.add(ResetButton);
+        top.add(submitButton);
+        middle.add(SpecButton);
 //        controlPanel.add(allCapsButton);
 
-        mainFrame.setVisible(true); // every time a change happens
+        top.setVisible(true); // every time a change happens
+        bottom.setVisible(true);
+        middle.setVisible(true);
     }
 
     @Override
