@@ -11,13 +11,14 @@ public class Layout implements ActionListener {
     private JPanel middle;
     private JPanel bottom;
     private JMenuItem cut, copy, paste, selectAll;
-    private JTextArea ta; //typing area
+    private JTextArea linkOutput; //typing area
+    private JTextArea specify;
     private JTextArea input;
     private int WIDTH=800;
     private int HEIGHT=700;
     private String text;
     private boolean isRunning;
-    private JScrollPane sp; // Stack overflow
+    private JScrollPane scrollP; // Stack overflow
 
 
 
@@ -36,6 +37,7 @@ public class Layout implements ActionListener {
         mainFrame = new JFrame("Java SWING Examples");
         mainFrame.setSize(WIDTH, HEIGHT);
         mainFrame.setLayout(new BorderLayout());
+        //making new panels
         top = new JPanel();
         middle = new JPanel();
         bottom = new JPanel();
@@ -52,22 +54,24 @@ public class Layout implements ActionListener {
         bottom.setBackground(Color.RED);
         mainFrame.add(bottom, BorderLayout.PAGE_END);
 
+        // inside panels
+
+        linkOutput = new JTextArea(); // area that you can type in
+        linkOutput.setBounds(50, 10, WIDTH-100, HEIGHT-50);
 
 
 
 
-        ta = new JTextArea(); // area that you can type in
-        sp = new JScrollPane(ta);
-        ta.setBounds(50, 10, WIDTH-100, HEIGHT-50);
+        scrollP = new JScrollPane(linkOutput);
         input = new JTextArea();
         input.setBounds(50,100,WIDTH-100,HEIGHT-50);
-        ta.setEditable(false);
+        linkOutput.setEditable(false);
         input.append("                  ");
 
         statusLabel = new JLabel("", JLabel.CENTER);
         statusLabel.setSize(350, 100);
-        inputLable = new JLabel("Input:");
-        inputLable.setSize(350,100);
+ //       inputLable = new JLabel("Input:");
+//        inputLable.setSize(350,100);
 
         mainFrame.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent windowEvent) {
@@ -82,9 +86,9 @@ public class Layout implements ActionListener {
         //put things in order - order matters
 
 
-        mainFrame.add(statusLabel);
-        mainFrame.add(controlPanel);
-        mainFrame.add(sp);
+        //mainFrame.add(statusLabel);
+       // mainFrame.add(controlPanel);
+      //  mainFrame.add(sp);
         // mainFrame.add(ta);//add typing area
 
 
@@ -127,13 +131,13 @@ public class Layout implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == cut)
-            ta.cut();
+            linkOutput.cut();
         if (e.getSource() == paste)
-            ta.paste();
+            linkOutput.paste();
         if (e.getSource() == copy)
-            ta.copy();
+            linkOutput.copy();
         if (e.getSource() == selectAll)
-            ta.selectAll();
+            linkOutput.selectAll();
     }
 
     private class ButtonClickListener implements ActionListener {
@@ -144,18 +148,18 @@ public class Layout implements ActionListener {
 
             if (command.equals("All Caps")) {
                 statusLabel.setText("Ok Button clicked.");
-                ta.append(text.toUpperCase()+"\n");
+                linkOutput.append(text.toUpperCase()+"\n");
 
             } else if (command.equals("Submit")) {
 
                 text = input.getText();
-                ta.append(text.trim()+"\n"); //stack overflow
+                linkOutput.append(text.trim()+"\n"); //stack overflow
 
 
 
             } else {
-                ta.selectAll();
-                ta.replaceSelection("");
+                linkOutput.selectAll();
+                linkOutput.replaceSelection("");
                 input.selectAll();
                 input.replaceSelection("                  ");
 
