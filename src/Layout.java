@@ -182,15 +182,20 @@ public class Layout implements ActionListener {
             String command = e.getActionCommand();
 
 
-            if (command.equals("All Caps")) {
-                statusLabel.setText("Ok Button clicked.");
-                linkOutput.append(inputlink.toUpperCase() + "\n");
+            if (command.equals("Specify")) {
+               // int x = 0;
+//              if (link.contains(input)) { // programmer specified string
+//              counts++;
+//              System.out.println(link); //todo: turn on once finished
+//                            }
 
             } else if (command.equals("Submit")) {
 
                 inputlink = input.getText();
+                linkOutput.setText("Hiiiiiiiiiiiiii");
                 try {
                     URL url = new URL(inputlink); // the website it is pulling from
+                    System.out.println(url);
                     URLConnection urlc = url.openConnection(); // connects to itnernet
                     urlc.setRequestProperty("User-Agent", "Mozilla 5.0 (Windows; U; " + "Windows NT 5.1; en-US; rv:1.8.0.11) ");
 
@@ -202,10 +207,9 @@ public class Layout implements ActionListener {
                     while ((line = reader.readLine()) != null) { // while there is a line
 
                         while (line.contains("href=")) { // trying to loop for many links in one line
-                            // System.out.println(line); // reads full line if contains href  //todo: turn this off once finished
-                            line.indexOf("href="); // start the substring here
+                             System.out.println(line); // reads full line if contains href  //todo: turn this off once finished
                             String startIndex = line.substring(line.indexOf("href") + 6);// read line by line
-                            //     System.out.println();
+                                 System.out.println(startIndex);
 
 
                             //  System.out.println("\n" +startIndex);  // - nearly quarters number of links
@@ -213,10 +217,11 @@ public class Layout implements ActionListener {
                             //todo: get rid of html after link
                             int endIndex = startIndex.indexOf('"'); // all links end with "
                             //   System.out.println(endIndex); // same  as line above
-                            String link2 = startIndex.substring(0, endIndex); // new substring for each linke
-                            line = line.substring(line.indexOf("href") + 1);
-                            inputlink = line;
-                            linkOutput.append(inputlink.trim() + "\n"); //stack overflow
+                            String link = startIndex.substring(0, endIndex); // new substring for each linke
+                            line = line.substring(line.indexOf('"') + 1);
+
+//
+
 
 
                         }
